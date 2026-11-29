@@ -20,7 +20,7 @@ I am also a Fullstack Developer with a strong backend focus. My technical intere
 
 ## Projects - showcase
 
-![Pinned](./profile/pin-readme-tools-github-readme-stats.svg)
+![Pinned](./profile/pin-growtrics-chemistry-video.svg)
 
 **`I’m still polishing this section ✨ but u can always take a peek at my repo — that’s where the fun stuff lives.`**
 
