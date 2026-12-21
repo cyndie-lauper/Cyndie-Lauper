@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 492 commits, 167 PRs, 20 issues, 13 stars, 19 repos; 42 followers."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 492 commits, 52 PRs, 12 issues, 13 stars, 19 repos; 42 followers."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by bytes: TypeScript 49.7%, JavaScript 18.8%, CSS 18.5%, Python 5.0%, Astro 4.5%, Other 3.4%"></picture>
 </p>
 
