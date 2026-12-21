@@ -1,0 +1,104 @@
+{
+  "username": "cyndie-lauper",
+  "name": "Minh",
+  "role": "Agentic Engineer & full-stack developer (backend focus)",
+  "summary": "Building AI-powered systems with LLMs, autonomous agents, and workflow orchestration.",
+  "location": "United States",
+
+  "photo": {
+    "url": "https://github.com/cyndie-lauper.png?size=460",
+    "crop": { "left": 0.283, "top": 0.061, "size": 0.457 },
+    "backgroundThreshold": 0
+  },
+
+  "about": [
+    {
+      "message": "latest documented project: growtrics-chemistry-video, an async educational chemistry video generation backend (current activity not confirmed)",
+      "date": null
+    },
+    {
+      "message": "README focus: agent architectures, tool integrations and RAG pipelines (not confirmed as this week's learning)",
+      "date": null
+    },
+    {
+      "message": "publish FastAPI backend for async chemistry video generation (repo last updated 2026-07-23)",
+      "date": "2026-07-23"
+    },
+    {
+      "message": "create GitHub account (actual coding start date not stated)",
+      "date": "2020-10-05"
+    }
+  ],
+
+  "stack": [
+    { "name": "AWS", "icon": null, "fallback": "cloud" },
+    { "name": "Docker", "icon": "siDocker" },
+    { "name": "Git", "icon": "siGit" },
+    { "name": "Python", "icon": "siPython" },
+    { "name": "TypeScript", "icon": "siTypescript" },
+    { "name": "Node.js", "icon": "siNodedotjs" },
+    { "name": "Firebase", "icon": "siFirebase" },
+    { "name": "Jenkins", "icon": "siJenkins" },
+    { "name": "Kubernetes", "icon": "siKubernetes" },
+    { "name": "Redis", "icon": "siRedis" },
+    { "name": "Tailwind CSS", "icon": "siTailwindcss" },
+    { "name": "Bash", "icon": "siGnubash" },
+    { "name": "Redux", "icon": "siRedux" },
+    { "name": "Figma", "icon": "siFigma" }
+  ],
+
+  "projects": [
+    {
+      "name": "growtrics-chemistry-video",
+      "url": "https://github.com/cyndie-lauper/growtrics-chemistry-video",
+      "description": "FastAPI backend for asynchronous educational chemistry video generation.",
+      "language": "Python",
+      "tags": ["FastAPI", "AI", "Education"]
+    },
+    {
+      "name": "grpc-BE",
+      "url": "https://github.com/cyndie-lauper/grpc-BE",
+      "description": "Node.js microservices backend built with gRPC.",
+      "language": "TypeScript",
+      "tags": ["gRPC", "Microservices", "Backend"]
+    },
+    {
+      "name": "scroll-layout",
+      "url": "https://github.com/cyndie-lauper/scroll-layout",
+      "description": "UI migration from vanilla JavaScript to TypeScript, exploring reusable and maintainable components.",
+      "language": "TypeScript",
+      "tags": ["Frontend", "Animation", "TypeScript"]
+    },
+    {
+      "name": "photo-blogs",
+      "url": "https://github.com/cyndie-lauper/photo-blogs",
+      "description": "Self-learning full-stack photo gallery and blogging project.",
+      "language": "TypeScript",
+      "tags": ["Full stack", "Gallery", "Learning"]
+    }
+  ],
+
+  "links": [
+    { "label": "Instagram", "handle": "@min_ninw", "url": "https://www.instagram.com/min_ninw/", "icon": "siInstagram" },
+    { "label": "GitHub", "handle": "cyndie-lauper", "url": "https://github.com/cyndie-lauper", "icon": "siGithub" },
+    { "label": "LinkedIn", "handle": "in/cyndie-lauper", "url": "https://www.linkedin.com/in/cyndie-lauper/", "icon": null, "fallback": "linkedin" },
+    { "label": "Email", "handle": "elevenine00@gmail.com", "url": "mailto:elevenine00@gmail.com", "icon": null, "fallback": "mail" }
+  ],
+
+  "colors": {
+    "light": {
+      "background": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "background": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
