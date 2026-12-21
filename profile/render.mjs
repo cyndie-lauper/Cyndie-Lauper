@@ -438,11 +438,7 @@ async function projectsHeading(t) {
 }
 
 async function project(t, p, index) {
-  const repo = data.repos?.find((r) => r.name === p.name);
-  const stars = repo?.stars ?? 0;
-  const tags = p.tags.filter((tag) => tag.toLowerCase() !== p.language.toLowerCase());
-  const title = `${p.name}: ${p.description} Language: ${p.language}. Tags: ${tags.join(', ')}.${stars ? ` ${stars} star${stars === 1 ? '' : 's'}.` : ''}`;
-  const c = new Card({ width: HALF, height: 184, theme: t, title });
+  const c = new Card({ width: HALF, height: 200, theme: t, title: `${p.name}: ${p.description} Language: ${p.language}. Tags: ${p.tags.join(', ')}.` });
   const book = ['11110', '10010', '10010', '10010', '11110', '01000'];
   book.forEach((rowBits, r) =>
     [...rowBits].forEach((b, col) => b === '1' && c.rect(30 + col * 4, 32 + r * 4, 3.4, 3.4, t.sq[3], { cls: c.pop(0.1 + (r + col) * 0.04) })),
@@ -453,28 +449,21 @@ async function project(t, p, index) {
     .slice(0, 3)
     .forEach((line, i) => c.text(30, 88 + i * 24, line, { size: 16, fill: t.muted, cls: c.pop(0.5 + i * 0.08, { from: 'translateY(6px)' }) }));
 
-  const by = 152;
+  const by = 166;
   c.rect(30, by - 11, 12, 12, t.sq[3], { rx: 2, cls: c.pop(0.8) });
-  c.text(50, by, p.language, { size: 16, cls: c.pop(0.85, { from: 'none' }) });
-  let x = 50 + textWidth(p.language, 16) + 20;
-  tags.forEach((tag, i) => {
-    const w = textWidth(tag, 14) + 18;
+  c.text(50, by, p.language, { size: 15, cls: c.pop(0.85, { from: 'none' }) });
+  let x = 50 + textWidth(p.language, 15) + 20;
+  p.tags.forEach((tag, i) => {
+    const w = textWidth(tag, 13) + 16;
     const cls = c.pop(0.95 + i * 0.1);
     c.add(`<g class="${cls}">`);
-    c.rect(x, by - 16, w, 24, t.sq[0], { rx: 4, stroke: t.border });
-    c.text(x + w / 2, by, tag, { size: 14, fill: t.muted, anchor: 'middle' });
+    c.rect(x, by - 16, w, 22, t.sq[0], { rx: 4, stroke: t.border });
+    c.text(x + w / 2, by - 1, tag, { size: 13, fill: t.muted, anchor: 'middle' });
     c.add('</g>');
     x += w + 8;
   });
-  if (stars) {
-    c.text(HALF - 30, by, `${stars} star${stars === 1 ? '' : 's'}`, { size: 14, fill: t.muted, anchor: 'end', cls: c.pop(1.05, { from: 'none' }) });
-  }
-  const rand = seeded(p.name);
-  for (let row = 0; row < 3; row++) {
-    for (let col = 0; col < 5; col++) {
-      const fill = t.shades[1 + Math.floor(rand() * 6)];
-      c.rect(HALF - 30 - (5 - col) * 12, 22 + row * 12, 9, 9, fill, { rx: 1.6, cls: c.pop(0.2 + index * 0.08 + (row + col) * 0.04) });
-    }
+  for (let k = 0; k < 14; k++) {
+    c.rect(HALF - 30 - (14 - k) * 10, 26, 8, 8, t.shades[Math.round((k / 13) * 6)], { rx: 1.5, cls: c.pop(0.2 + index * 0.1 + k * 0.05) });
   }
   return c;
 }

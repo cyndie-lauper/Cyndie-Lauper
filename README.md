@@ -27,12 +27,12 @@
 
 <p align="center">
 <a href="https://github.com/cyndie-lauper/growtrics-chemistry-video"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-growtrics-chemistry-video-dark.svg"><img src="profile/cards/project-growtrics-chemistry-video-light.svg" width="49%" alt="growtrics-chemistry-video: FastAPI backend for asynchronous educational chemistry video generation. Language: Python. Tags: FastAPI, AI, Education."></picture></a>
-<a href="https://github.com/cyndie-lauper/grpc-BE"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-grpc-be-dark.svg"><img src="profile/cards/project-grpc-be-light.svg" width="49%" alt="grpc-BE: Node.js microservices backend built with gRPC. Language: TypeScript. Tags: gRPC, Microservices, Backend. 1 star."></picture></a>
+<a href="https://github.com/cyndie-lauper/grpc-BE"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-grpc-be-dark.svg"><img src="profile/cards/project-grpc-be-light.svg" width="49%" alt="grpc-BE: Node.js microservices backend built with gRPC. Language: TypeScript. Tags: gRPC, Microservices, Backend."></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/cyndie-lauper/scroll-layout"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-scroll-layout-dark.svg"><img src="profile/cards/project-scroll-layout-light.svg" width="49%" alt="scroll-layout: UI migration from vanilla JavaScript to TypeScript, exploring reusable and maintainable components. Language: TypeScript. Tags: Frontend, Animation, Components. 1 star."></picture></a>
-<a href="https://github.com/cyndie-lauper/photo-blogs"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-photo-blogs-dark.svg"><img src="profile/cards/project-photo-blogs-light.svg" width="49%" alt="photo-blogs: Self-learning full-stack photo gallery and blogging project. Language: TypeScript. Tags: Full stack, Gallery, Learning. 1 star."></picture></a>
+<a href="https://github.com/cyndie-lauper/scroll-layout"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-scroll-layout-dark.svg"><img src="profile/cards/project-scroll-layout-light.svg" width="49%" alt="scroll-layout: UI migration from vanilla JavaScript to TypeScript, exploring reusable and maintainable components. Language: TypeScript. Tags: Frontend, Animation, TypeScript."></picture></a>
+<a href="https://github.com/cyndie-lauper/photo-blogs"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-photo-blogs-dark.svg"><img src="profile/cards/project-photo-blogs-light.svg" width="49%" alt="photo-blogs: Self-learning full-stack photo gallery and blogging project. Language: TypeScript. Tags: Full stack, Gallery, Learning."></picture></a>
 </p>
 
 <p align="center">
