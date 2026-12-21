@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About, as a git log: latest documented project: growtrics-chemistry-video, an async educational chemistry video generation backend (current activity not confirmed); README focus: agent architectures, tool integrations and RAG pipelines (not confirmed as this week's learning); publish FastAPI backend for async chemistry video generation (repo last updated 2026-07-23) (2026-07-23); create GitHub account (actual coding start date not stated) (2020-10-05)"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About, as a git log: ship growtrics-chemistry-video, an async chemistry video backend (2026-07-23); focus on agent architectures, tool integrations, and RAG pipelines; publish FastAPI backend for async chemistry video generation (2026-07-23); create GitHub account (2020-10-05)"></picture>
 </p>
 
 <p align="center">
@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 492 commits, 52 PRs, 12 issues, 13 stars, 19 repos; 42 followers."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by bytes: TypeScript 49.7%, JavaScript 18.8%, CSS 18.5%, Python 5.0%, Astro 4.5%, Other 3.4%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 1561 commits, 168 PRs, 20 issues, 13 stars, 19 repos; 42 followers."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by bytes: TypeScript 48.6%, JavaScript 20.8%, CSS 18.1%, Python 4.9%, Astro 4.4%, Other 3.3%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution graph for the last year: 358 contributions. Total 1850; current streak 0 days; longest streak 12 days (May 27 - Jun 7, 2024)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution graph for the last year: 361 contributions. Total 1853; current streak 1 day; longest streak 12 days (May 27 - Jun 7, 2024)."></picture>
 </p>
 
 <p align="center">
@@ -27,12 +27,12 @@
 
 <p align="center">
 <a href="https://github.com/cyndie-lauper/growtrics-chemistry-video"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-growtrics-chemistry-video-dark.svg"><img src="profile/cards/project-growtrics-chemistry-video-light.svg" width="49%" alt="growtrics-chemistry-video: FastAPI backend for asynchronous educational chemistry video generation. Language: Python. Tags: FastAPI, AI, Education."></picture></a>
-<a href="https://github.com/cyndie-lauper/grpc-BE"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-grpc-be-dark.svg"><img src="profile/cards/project-grpc-be-light.svg" width="49%" alt="grpc-BE: Node.js microservices backend built with gRPC. Language: TypeScript. Tags: gRPC, Microservices, Backend."></picture></a>
+<a href="https://github.com/cyndie-lauper/grpc-BE"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-grpc-be-dark.svg"><img src="profile/cards/project-grpc-be-light.svg" width="49%" alt="grpc-BE: Node.js microservices backend built with gRPC. Language: TypeScript. Tags: gRPC, Microservices, Backend. 1 star."></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/cyndie-lauper/scroll-layout"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-scroll-layout-dark.svg"><img src="profile/cards/project-scroll-layout-light.svg" width="49%" alt="scroll-layout: UI migration from vanilla JavaScript to TypeScript, exploring reusable and maintainable components. Language: TypeScript. Tags: Frontend, Animation, TypeScript."></picture></a>
-<a href="https://github.com/cyndie-lauper/photo-blogs"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-photo-blogs-dark.svg"><img src="profile/cards/project-photo-blogs-light.svg" width="49%" alt="photo-blogs: Self-learning full-stack photo gallery and blogging project. Language: TypeScript. Tags: Full stack, Gallery, Learning."></picture></a>
+<a href="https://github.com/cyndie-lauper/scroll-layout"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-scroll-layout-dark.svg"><img src="profile/cards/project-scroll-layout-light.svg" width="49%" alt="scroll-layout: UI migration from vanilla JavaScript to TypeScript, exploring reusable and maintainable components. Language: TypeScript. Tags: Frontend, Animation, Components. 1 star."></picture></a>
+<a href="https://github.com/cyndie-lauper/photo-blogs"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-photo-blogs-dark.svg"><img src="profile/cards/project-photo-blogs-light.svg" width="49%" alt="photo-blogs: Self-learning full-stack photo gallery and blogging project. Language: TypeScript. Tags: Full stack, Gallery, Learning. 1 star."></picture></a>
 </p>
 
 <p align="center">

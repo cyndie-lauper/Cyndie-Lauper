@@ -46,6 +46,7 @@ function sampleData() {
     languageRepoCount: 0,
     calendar: { total: weeks.flat().reduce((s, d) => s + d.count, 0), weeks },
     days,
+    repos: [],
   };
 }
 

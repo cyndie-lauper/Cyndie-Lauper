@@ -48,7 +48,10 @@ async function loadFacePixels(n = 40) {
   const sorted = [...lum].sort((a, b) => a - b);
   const lo = sorted[Math.floor(sorted.length * 0.02)];
   const hi = sorted[Math.floor(sorted.length * 0.98)];
-  const v = lum.map((l) => Math.min(1, Math.max(0, (l - lo) / Math.max(1, hi - lo))));
+  const v = lum.map((l) => {
+    const n = Math.min(1, Math.max(0, (l - lo) / Math.max(1, hi - lo)));
+    return Math.min(1, Math.max(0, (n - 0.5) * 1.38 + 0.5));
+  });
 
   const bg = new Array(n * n).fill(false);
   const threshold = config.photo.backgroundThreshold ?? 0;
@@ -99,7 +102,7 @@ async function header(t) {
   const rows = name.height + 2;
   const gx = 430;
   const gy = 40;
-  const sz = Math.min(26, Math.floor(810 / cols));
+  const sz = (FULL - 40 - gx) / cols;
   const sq = sz - 4;
   const lit = new Set(name.cells.map(([x, y]) => `${x + pad},${y + 1}`));
   const rand = seeded(`${config.username}:${config.name}`);
@@ -160,10 +163,11 @@ async function header(t) {
   }
   ty += 38;
   const pin = ['01110', '11011', '11011', '01110', '00100', '00100'];
+  const pinScale = 4.2;
   pin.forEach((rowBits, r) =>
-    [...rowBits].forEach((b, col) => b === '1' && c.rect(gx + col * 3, ty - 16 + r * 3, 2.6, 2.6, t.sq[3], { cls: c.pop(2.8 + r * 0.03) })),
+    [...rowBits].forEach((b, col) => b === '1' && c.rect(gx + col * pinScale, ty - 20 + r * pinScale, 3.6, 3.6, t.sq[3], { rx: 0.6, cls: c.pop(2.8 + r * 0.03) })),
   );
-  c.text(gx + 24, ty, config.location, { size: 18, fill: t.text, cls: c.pop(2.9, { from: 'translateY(8px)' }) });
+  c.text(gx + 30, ty, config.location, { size: 18, fill: t.text, cls: c.pop(2.9, { from: 'translateY(8px)' }) });
   return c;
 }
 
@@ -219,16 +223,18 @@ async function about(t) {
       x += e.refs.length * ch;
     }
     e.lines.forEach((line, li) => c.text(li ? msgX : x, e.y + li * lineH, line, { size, cls: textCls }));
-    c.text(FULL - 40, e.y, e.date ?? 'undated', { size: 16, fill: t.muted, anchor: 'end', cls: textCls });
+    if (e.date) c.text(FULL - 40, e.y, e.date, { size: 16, fill: t.muted, anchor: 'end', cls: textCls });
   });
   return c;
 }
 
 async function stack(t) {
-  const perRow = 8;
-  const tile = 136;
+  const perRow = 7;
   const gap = 16;
+  const tile = Math.floor((FULL - 80 - (perRow - 1) * gap) / perRow);
   const rows = Math.ceil(config.stack.length / perRow);
+  const gridW = perRow * tile + (perRow - 1) * gap;
+  const originX = (FULL - gridW) / 2;
   const c = new Card({
     width: FULL,
     height: 84 + rows * tile + (rows - 1) * gap + 36,
@@ -237,15 +243,15 @@ async function stack(t) {
   });
   c.heading(40, 50, 'stack', `${config.stack.length} tools`);
   config.stack.forEach((s, i) => {
-    const x = 40 + (i % perRow) * (tile + gap);
+    const x = originX + (i % perRow) * (tile + gap);
     const y = 84 + Math.floor(i / perRow) * (tile + gap);
     const cls = c.pop(0.4 + i * 0.12, { from: 'scaleX(.02)', dur: 0.5, ease: 'cubic-bezier(.2,1.3,.5,1)' });
     c.add(`<g class="${cls}">`);
     c.rect(x, y, tile, tile, t.sq[0], { rx: 8, stroke: t.border });
     c.rect(x + 10, y + 10, 6, 6, t.sq[3], { rx: 1 });
     c.rect(x + 18, y + 10, 6, 6, t.sq[2], { rx: 1 });
-    c.add(logo(s, x + tile / 2 - 22, y + 30, 44, t.text));
-    c.text(x + tile / 2, y + 112, s.name, { size: 16, anchor: 'middle' });
+    c.add(logo(s, x + tile / 2 - 22, y + 28, 44, t.text));
+    c.text(x + tile / 2, y + tile - 22, s.name, { size: 16, anchor: 'middle' });
     c.add('</g>');
   });
   return c;
@@ -292,7 +298,7 @@ async function stats(t) {
     c.text(cx, baseY + 30, label, { size: 16, fill: t.muted, anchor: 'middle', cls: c.pop(0.3 + ti * 0.1, { from: 'translateY(6px)' }) });
   });
   for (let x = 30; x < HALF - 30; x += 6) c.rect(x, baseY + 6, 4, 2, t.border, { cls: c.pop(0.2 + (x / HALF) * 0.4, { from: 'scale(0)' }) });
-  c.text(30, 360, 'all-time totals, log scale', { size: 14, fill: t.muted, cls: c.pop(0.5, { from: 'none' }) });
+  c.text(30, 360, 'all-time public totals', { size: 15, fill: t.muted, cls: c.pop(0.5, { from: 'none' }) });
   return c;
 }
 
@@ -302,7 +308,7 @@ async function languages(t) {
   const top = data.languages.slice(0, 5).map((l) => ({ name: l.name, share: l.size / total }));
   const rest = 1 - top.reduce((s, l) => s + l.share, 0);
   if (rest > 0.0005) top.push({ name: 'Other', share: rest });
-  const order = [6, 4, 2, 5, 3];
+  const order = [6, 5, 4, 3, 2];
   top.forEach((l, i) => {
     l.fill = l.name === 'Other' ? t.shades[0] : t.shades[order[i]];
     l.exact = l.share * 100;
@@ -337,7 +343,7 @@ async function languages(t) {
     c.text(HALF - 30, y, pct(l), { size: 17, fill: t.muted, anchor: 'end', cls: c.pop(d + 0.1, { from: 'translateX(8px)' }) });
   });
   const note = data.sample ? 'sample languages' : `across ${data.languageRepoCount} public repos, forks excluded`;
-  c.text(30, 360, `1 square = 1% · ${note}`, { size: 14, fill: t.muted, cls: c.pop(0.5, { from: 'none' }) });
+  c.text(30, 360, `1 square = 1% · ${note}`, { size: 15, fill: t.muted, cls: c.pop(0.5, { from: 'none' }) });
   return c;
 }
 
@@ -349,10 +355,10 @@ async function streak(t) {
   const first = visible[0].date;
   const last = visible.at(-1).date;
   let hl = all.longest;
-  let caption = `longest streak (${hl.length} days)`;
+  let caption = `best streak in this graph (${hl.length} day${hl.length === 1 ? '' : 's'})`;
   if (!hl.start || hl.end < first || hl.start > last) {
     hl = inYear.longest;
-    caption = `longest streak in this graph (${hl.length} days)`;
+    caption = `best streak in this graph (${hl.length} day${hl.length === 1 ? '' : 's'})`;
   }
   const c = new Card({
     width: FULL,
@@ -361,21 +367,21 @@ async function streak(t) {
     sample: data.sample,
     title:
       `Contribution graph for the last year${data.sample ? ' (sample data)' : ''}: ${data.calendar.total} contributions. ` +
-      `Total ${data.totals.contributions}; current streak ${all.current.length} days; longest streak ${all.longest.length} days (${fmtRange(all.longest.start, all.longest.end)}).`,
+      `Total ${data.totals.contributions}; current streak ${all.current.length} day${all.current.length === 1 ? '' : 's'}; longest streak ${all.longest.length} day${all.longest.length === 1 ? '' : 's'} (${fmtRange(all.longest.start, all.longest.end)}).`,
   });
   c.heading(40, 50, 'contributions', `${data.calendar.total.toLocaleString('en-US')} in the last year`);
 
   const cell = 15;
   const gx = 76;
   const gy = 92;
-  ['Mon', 'Wed', 'Fri'].forEach((d, i) => c.text(40, gy + (i * 2 + 1) * cell + 10, d, { size: 13, fill: t.muted, cls: c.pop(0.2, { from: 'none' }) }));
+  ['Mon', 'Wed', 'Fri'].forEach((d, i) => c.text(40, gy + (i * 2 + 1) * cell + 10, d, { size: 14, fill: t.muted, cls: c.pop(0.2, { from: 'none' }) }));
   let lastMonth = null;
   const highlight = [];
   weeks.forEach((week, wi) => {
     const m = monthName(week[0].date);
     if (m !== lastMonth && wi < weeks.length - 2) {
       if (lastMonth !== null || new Date(`${week[0].date}T00:00:00Z`).getUTCDate() <= 7)
-        c.text(gx + wi * cell, gy - 9, m, { size: 13, fill: t.muted, cls: c.pop(0.1 + wi * 0.02, { from: 'none' }) });
+        c.text(gx + wi * cell, gy - 9, m, { size: 14, fill: t.muted, cls: c.pop(0.1 + wi * 0.02, { from: 'none' }) });
       lastMonth = m;
     }
     week.forEach((d) => {
@@ -393,12 +399,12 @@ async function streak(t) {
 
   const ly = gy + 7 * cell + 30;
   c.rect(gx, ly - 11, 12, 12, t.sq[4], { rx: 2.5, stroke: t.text, sw: 1.2, cls: c.pop(1.8) });
-  c.text(gx + 20, ly, `${caption}: ${fmtRange(hl.start, hl.end)}`, { size: 14, fill: t.muted, cls: c.pop(1.8, { from: 'none' }) });
+  c.text(gx + 20, ly, `${caption}: ${fmtRange(hl.start, hl.end)}`, { size: 15, fill: t.muted, cls: c.pop(1.8, { from: 'none' }) });
   const legendRight = gx + weeks.length * cell - 3;
-  const lx = legendRight - 5 * cell - textWidth('More', 13) - 6;
-  c.text(lx - 6, ly, 'Less', { size: 13, fill: t.muted, anchor: 'end', cls: c.pop(1.6, { from: 'none' }) });
+  const lx = legendRight - 5 * cell - textWidth('More', 14) - 6;
+  c.text(lx - 6, ly, 'Less', { size: 14, fill: t.muted, anchor: 'end', cls: c.pop(1.6, { from: 'none' }) });
   t.sq.forEach((fill, i) => c.rect(lx + i * cell, ly - 11, 12, 12, fill, { rx: 2.5, cls: c.pop(1.6 + i * 0.05) }));
-  c.text(lx + 5 * cell + 3, ly, 'More', { size: 13, fill: t.muted, cls: c.pop(1.6, { from: 'none' }) });
+  c.text(lx + 5 * cell + 3, ly, 'More', { size: 14, fill: t.muted, cls: c.pop(1.6, { from: 'none' }) });
 
   const px = gx + weeks.length * cell + 36;
   for (let y = 48; y < 272; y += 8) c.rect(px - 18, y, 3, 3, t.border, { cls: c.pop(0.3 + (y - 48) * 0.004, { from: 'scale(0)' }) });
@@ -411,21 +417,20 @@ async function streak(t) {
   blocks.forEach(([label, value, sub], i) => {
     const y = 64 + i * 80;
     const d = 0.6 + i * 0.3;
-    c.text(px, y, label, { size: 15, fill: t.muted, cls: c.pop(d, { from: 'translateX(-8px)' }) });
+    c.text(px, y, label, { size: 16, fill: t.muted, cls: c.pop(d, { from: 'translateX(-8px)' }) });
     c.text(px, y + 30, value, { size: 26, weight: 700, cls: c.pop(d + 0.1, { from: 'translateY(8px) scale(.8)' }) });
-    c.text(px, y + 52, sub, { size: 14, fill: t.muted, cls: c.pop(d + 0.2, { from: 'translateX(-8px)' }) });
+    c.text(px, y + 52, sub, { size: 15, fill: t.muted, cls: c.pop(d + 0.2, { from: 'translateX(-8px)' }) });
   });
   return c;
 }
 
 async function projectsHeading(t) {
-  const c = new Card({ width: FULL, height: 110, theme: t, title: `Projects: ${config.projects.map((p) => p.name).join(', ')}` });
-  c.heading(40, 50, 'projects', `${config.projects.length} repositories`);
-  c.text(68, 82, 'each card below opens the repository on GitHub', { size: 15, fill: t.muted, cls: c.pop(0.5, { from: 'none' }) });
+  const c = new Card({ width: FULL, height: 78, theme: t, title: `Projects: ${config.projects.map((p) => p.name).join(', ')}` });
+  c.heading(40, 48, 'projects', `${config.projects.length} repositories`);
   config.projects.forEach((p, i) => {
     for (let k = 0; k < 9; k++) {
       const x = FULL - 40 - (config.projects.length - i) * 52 + (k % 3) * 13;
-      const y = 34 + Math.floor(k / 3) * 13;
+      const y = 20 + Math.floor(k / 3) * 13;
       c.rect(x, y, 11, 11, t.shades[2 + ((i + k) % 5)], { rx: 2, cls: c.pop(0.3 + i * 0.2 + k * 0.04) });
     }
   });
@@ -433,7 +438,11 @@ async function projectsHeading(t) {
 }
 
 async function project(t, p, index) {
-  const c = new Card({ width: HALF, height: 200, theme: t, title: `${p.name}: ${p.description} Language: ${p.language}. Tags: ${p.tags.join(', ')}.` });
+  const repo = data.repos?.find((r) => r.name === p.name);
+  const stars = repo?.stars ?? 0;
+  const tags = p.tags.filter((tag) => tag.toLowerCase() !== p.language.toLowerCase());
+  const title = `${p.name}: ${p.description} Language: ${p.language}. Tags: ${tags.join(', ')}.${stars ? ` ${stars} star${stars === 1 ? '' : 's'}.` : ''}`;
+  const c = new Card({ width: HALF, height: 184, theme: t, title });
   const book = ['11110', '10010', '10010', '10010', '11110', '01000'];
   book.forEach((rowBits, r) =>
     [...rowBits].forEach((b, col) => b === '1' && c.rect(30 + col * 4, 32 + r * 4, 3.4, 3.4, t.sq[3], { cls: c.pop(0.1 + (r + col) * 0.04) })),
@@ -444,21 +453,28 @@ async function project(t, p, index) {
     .slice(0, 3)
     .forEach((line, i) => c.text(30, 88 + i * 24, line, { size: 16, fill: t.muted, cls: c.pop(0.5 + i * 0.08, { from: 'translateY(6px)' }) }));
 
-  const by = 166;
+  const by = 152;
   c.rect(30, by - 11, 12, 12, t.sq[3], { rx: 2, cls: c.pop(0.8) });
-  c.text(50, by, p.language, { size: 15, cls: c.pop(0.85, { from: 'none' }) });
-  let x = 50 + textWidth(p.language, 15) + 20;
-  p.tags.forEach((tag, i) => {
-    const w = textWidth(tag, 13) + 16;
+  c.text(50, by, p.language, { size: 16, cls: c.pop(0.85, { from: 'none' }) });
+  let x = 50 + textWidth(p.language, 16) + 20;
+  tags.forEach((tag, i) => {
+    const w = textWidth(tag, 14) + 18;
     const cls = c.pop(0.95 + i * 0.1);
     c.add(`<g class="${cls}">`);
-    c.rect(x, by - 16, w, 22, t.sq[0], { rx: 4, stroke: t.border });
-    c.text(x + w / 2, by - 1, tag, { size: 13, fill: t.muted, anchor: 'middle' });
+    c.rect(x, by - 16, w, 24, t.sq[0], { rx: 4, stroke: t.border });
+    c.text(x + w / 2, by, tag, { size: 14, fill: t.muted, anchor: 'middle' });
     c.add('</g>');
     x += w + 8;
   });
-  for (let k = 0; k < 14; k++) {
-    c.rect(HALF - 30 - (14 - k) * 10, 26, 8, 8, t.shades[Math.round((k / 13) * 6)], { rx: 1.5, cls: c.pop(0.2 + index * 0.1 + k * 0.05) });
+  if (stars) {
+    c.text(HALF - 30, by, `${stars} star${stars === 1 ? '' : 's'}`, { size: 14, fill: t.muted, anchor: 'end', cls: c.pop(1.05, { from: 'none' }) });
+  }
+  const rand = seeded(p.name);
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 5; col++) {
+      const fill = t.shades[1 + Math.floor(rand() * 6)];
+      c.rect(HALF - 30 - (5 - col) * 12, 22 + row * 12, 9, 9, fill, { rx: 1.6, cls: c.pop(0.2 + index * 0.08 + (row + col) * 0.04) });
+    }
   }
   return c;
 }
@@ -467,13 +483,20 @@ async function link(t, l) {
   const c = new Card({ width: 260, height: 84, theme: t, title: `${l.label}: ${l.handle}` });
   const tile = c.pop(0.2);
   c.add(`<g class="${tile}">`);
-  c.rect(16, 16, 52, 52, t.sq[0], { rx: 8, stroke: t.border });
-  c.add(logo(l, 28, 28, 28, t.text));
+  c.rect(14, 16, 48, 52, t.sq[0], { rx: 8, stroke: t.border });
+  c.add(logo(l, 24, 28, 28, t.text));
   c.add('</g>');
-  [t.sq[2], t.sq[3], t.sq[4]].forEach((fill, i) => c.rect(232 - i * 9, 14, 6, 6, fill, { rx: 1.2, cls: c.pop(0.8 + i * 0.1) }));
-  const handleSize = Math.min(14, Math.floor((260 - 80 - 12) / (l.handle.length * 0.6)));
-  c.text(80, 42, l.label, { size: 19, weight: 700, cls: c.pop(0.45, { from: 'translateX(-8px)' }) });
-  c.text(80, 64, l.handle, { size: handleSize, fill: t.muted, cls: c.pop(0.6, { from: 'translateX(-8px)' }) });
+  [t.sq[2], t.sq[3], t.sq[4]].forEach((fill, i) => c.rect(236 - i * 9, 14, 6, 6, fill, { rx: 1.2, cls: c.pop(0.8 + i * 0.1) }));
+  const handleSize = 14;
+  const handleMax = 260 - 72 - 10;
+  const handleLines =
+    textWidth(l.handle, handleSize) <= handleMax
+      ? [l.handle]
+      : [l.handle.slice(0, Math.ceil(l.handle.length / 2)), l.handle.slice(Math.ceil(l.handle.length / 2))];
+  c.text(72, handleLines.length > 1 ? 36 : 42, l.label, { size: 18, weight: 700, cls: c.pop(0.45, { from: 'translateX(-8px)' }) });
+  handleLines.forEach((line, i) =>
+    c.text(72, (handleLines.length > 1 ? 56 : 64) + i * 16, line, { size: handleSize, fill: t.muted, cls: c.pop(0.6, { from: 'translateX(-8px)' }) }),
+  );
   return c;
 }
 
@@ -490,16 +513,16 @@ async function footer(t) {
   for (let i = 0; i < count; i++) {
     const x = 40 + i * cell;
     c.rect(x, 86, 18, 18, t.sq[0], { rx: 3, cls: c.pop(1.3 + i * 0.008, { dur: 0.2 }) });
-    c.rect(x, 86, 18, 18, t.shades[1 + Math.round((i / (count - 1)) * 5)], { rx: 3, cls: c.pop(1.6 + i * 0.04, { dur: 0.25, from: 'scale(.3)' }) });
+    c.rect(x, 86, 18, 18, t.shades[2 + Math.round((i / (count - 1)) * 4)], { rx: 3, cls: c.pop(1.6 + i * 0.04, { dur: 0.25, from: 'scale(.3)' }) });
   }
   c.text(40 + count * cell + 10, 101, '100%', { size: 16, weight: 700, cls: c.pop(1.6 + count * 0.04 + 0.1, { from: 'scale(.6)' }) });
   c.text(40, 150, 'Everything up-to-date', { size, fill: t.sq[4], weight: 700, cls: c.pop(3.8, { from: 'translateX(-10px)' }) });
-  const blink = c.anim([[0, 'opacity:1'], [0.5, 'opacity:1'], [0.51, 'opacity:0'], [1, 'opacity:0']], { period: 1 });
+  const blink = c.anim([[0, 'opacity:1'], [0.5, 'opacity:1'], [0.51, 'opacity:0'], [1, 'opacity:0']], { period: 1, iteration: 'infinite' });
   const cursorShow = c.pop(4.0, { from: 'none' });
   c.add(`<g class="${cursorShow}">`);
   c.rect(40 + 22 * ch + 4, 135, ch, 18, t.text, { cls: blink });
   c.add('</g>');
-  c.text(FULL - 40, 150, 'rebuilt daily by GitHub Actions', { size: 14, fill: t.muted, anchor: 'end', cls: c.pop(4.0, { from: 'none' }) });
+  c.text(FULL - 40, 150, 'rebuilt daily by GitHub Actions', { size: 15, fill: t.muted, anchor: 'end', cls: c.pop(4.0, { from: 'none' }) });
   return c;
 }
 

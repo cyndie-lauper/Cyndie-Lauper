@@ -64,7 +64,7 @@ export function makeTheme(colors, mode) {
 const HIDDEN_EASE = 'cubic-bezier(.34,1.56,.64,1)';
 
 export class Card {
-  constructor({ width, height, theme, title, period = 12, clearAt, sample = false }) {
+  constructor({ width, height, theme, title, period = 24, clearAt, sample = false }) {
     Object.assign(this, { width, height, theme, title, period, sample });
     this.clearAt = clearAt ?? period - 1.1;
     this.parts = [];
