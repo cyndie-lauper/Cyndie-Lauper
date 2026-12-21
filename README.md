@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 492 commits, 52 PRs, 12 issues, 13 stars, 19 repos; 42 followers."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by bytes: TypeScript 49.7%, JavaScript 18.8%, CSS 18.5%, Python 5.0%, Astro 4.5%, Other 3.4%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 494 commits, 53 PRs, 12 issues, 13 stars, 19 repos; 42 followers."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by bytes: TypeScript 48.6%, JavaScript 20.8%, CSS 18.1%, Python 4.9%, Astro 4.4%, Other 3.3%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution graph for the last year: 358 contributions. Total 1850; current streak 0 days; longest streak 12 days (May 27 - Jun 7, 2024)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution graph for the last year: 361 contributions. Total 1853; current streak 1 days; longest streak 12 days (May 27 - Jun 7, 2024)."></picture>
 </p>
 
 <p align="center">
