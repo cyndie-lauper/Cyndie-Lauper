@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution graph for the last year: 368 contributions. Total 1860; current streak 1 day; longest streak 12 days (May 27 - Jun 7, 2024)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution graph for the last year: 368 contributions. Total 1860; current streak 0 days; longest streak 12 days (May 27 - Jun 7, 2024)."></picture>
 </p>
 
 <p align="center">
